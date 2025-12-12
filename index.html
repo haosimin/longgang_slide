@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>龙岗区地质灾害感知平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <svg class="mountain-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 80 L50 20 L80 80 Z" fill="#6AAB9C" opacity="0.8"/>
+                    <path d="M30 80 L50 40 L70 80 Z" fill="#94C2B7" opacity="0.6"/>
+                </svg>
+                <span class="logo-text">龙岗地质感知</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">首页</a></li>
+                <li><a href="#research-area" class="nav-link">研究对象</a></li>
+                <li><a href="#risk-map" class="nav-link">风险地图</a></li>
+                <li><a href="#factors" class="nav-link">致灾因子</a></li>
+                <li><a href="#analysis" class="nav-link">数据分析</a></li>
+                <li><a href="#emergency" class="nav-link">应急指引</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">感知风险，安栖龙岗</h1>
+            <p class="hero-subtitle">基于ArcGIS的滑坡地质灾害易发敏感性分析平台</p>
+            <p class="hero-description">科学评估 · 精准预警 · 智慧决策</p>
+            <a href="#risk-map" class="cta-button">查看风险地图</a>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- 案例展示 -->
+    <section class="case-section" id="case">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">事故发生</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="case-card">
+                <div class="case-info">
+                    <div class="case-item">
+                        <div class="case-label">时间：</div>
+                        <div class="case-value">2017年7月18日11:23</div>
+                    </div>
+                    <div class="case-item">
+                        <div class="case-label">地点：</div>
+                        <div class="case-value">龙岗区平湖街道东门路鹅公岭公交站附近</div>
+                    </div>
+                    <div class="case-item">
+                        <div class="case-label">核心挑战：</div>
+                        <div class="case-value">滑坡导致道路中断，造成区域交通瘫痪，应急车辆与人员难以快速抵达现场及周边风险点。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 研究摘要 -->
+    <section class="summary-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">研究概述</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="summary-card">
+                <div class="authors-info">
+                    <p class="authors">郝思敏 魏永琦 郝鑫</p>
+                    <p class="affiliation">（人文社科学部 资源与环境）</p>
+                </div>
+                <div class="abstract-section">
+                    <h3>摘要</h3>
+                    <p class="summary-text">
+                        本研究以深圳市龙岗区为研究对象，基于ArcGIS平台，结合多源地理空间数据，开展滑坡地质灾害易发性评价。
+                        通过系统分析<strong>高程、坡度、地形起伏度、岩组类型、断裂构造距离、水系距离、植被覆盖、道路网络、公共交通密度及年均降雨量</strong>等<strong>10项孕灾因子</strong>，
+                        揭示各因子对滑坡发育的影响机制。运用层次分析法（AHP）确定各因子权重，构建滑坡敏感性评价模型，并通过空间叠加分析生成龙岗区滑坡敏感性分区图。
+                        结果表明，滑坡高敏感区主要分布在中高丘陵陡坡带、断裂构造影响区、水系邻近区域及人类工程活动密集区，其中道路与公共交通建设等人为扰动是主要诱发因素。
+                        研究成果可为龙岗区地质灾害风险防控、国土空间规划与工程选址提供科学依据。
+                    </p>
+                    <div class="keywords">
+                        <strong>关键词：</strong>滑坡敏感性；层次分析法；空间分析；龙岗区；ArcGIS
+                    </div>
+                </div>
+                <div class="summary-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">孕灾因子</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">风险等级</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">应急中心</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 风险地图模块 -->
+    <section class="risk-map-section" id="risk-map">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">风险地图</h2>
+                <div class="title-underline"></div>
+                <p class="section-description">龙岗区滑坡敏感性风险等级分布图</p>
+            </div>
+            <div class="map-container">
+                <div class="map-wrapper">
+                    <div class="map-placeholder" id="mapPlaceholder">
+                        <img src="./图/风险等级.png" alt="龙岗区滑坡敏感性风险等级图" class="map-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 研究对象 -->
+    <section class="research-area-section" id="research-area">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">研究对象</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="research-card">
+                <h3>研究区分析</h3>
+                <p>
+                    研究区地处深圳市东北部，总体地势东南高、西北低，地貌呈东西向带状展布：东部多低山丘陵，西北部为低谷、台地及河谷平原，
+                    东南部大亚湾与大鹏湾沿岸属山地海岸，局部陡崖临海。境内沟谷发育、水系纵横，地表切割程度中等，海拔高程 -6 m～867.4 m，
+                    最高点位于东南部大鹏半岛七娘山主峰，最低点为沿海近岸浅滩区域。
+                </p>
+                <p>
+                    研究区出露地层主要有下古生界变质岩系（云母片岩、石英岩等）、泥盆系砂页岩、石炭系碳酸盐岩、侏罗系火山碎屑岩及新生界第四系松散沉积层（泥、砂、砾石等），
+                    局部地段零星分布白垩系、第三系陆相碎屑岩。
+                </p>
+                <p>
+                    研究区现状发育崩塌、滑坡等斜坡类灾害隐患点多分布于横岗、宝龙、坪地等街道低山丘陵区，以小型推移式土质滑坡（滑体厚度多小于 8 m）、
+                    滑移/倾倒式崩塌为主，高发于第四系坡残积层与侏罗系、石炭系岩质斜坡区域，斜坡高差多在 8 m～40 m 范围内；
+                    岩溶塌陷风险集中于荷坳、龙岗中心区等石炭系灰岩分布带，汛期强降雨及人类工程活动为主要激发因素。
+                </p>
+                <h3>数据源</h3>
+                <p>
+                    地形地貌数据来源包括中国科学院地理科学与资源研究所、中国地质调查局、中国地震局地震活动断层探察数据中心、国家基础地理信息中心、
+                    国家水利数据中心、NASA Earth Observation Data、OpenStreetMap (OSM)、中国气象数据网等官方网站。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 致灾因子分析 -->
+    <section class="factors-section" id="factors">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">孕灾因子对滑坡地质灾害的影响</h2>
+                <div class="title-underline"></div>
+                <p class="section-description">10项关键孕灾因子对滑坡发育的影响机制</p>
+            </div>
+            
+            <div class="factors-grid">
+                <div class="factor-card">
+                    <div class="factor-icon">🏔️</div>
+                    <h3>地形地貌因子</h3>
+                    <ul>
+                        <li>
+                            <div class="factor-content-with-image">
+                                <div class="factor-text">
+                                    <strong>高程：</strong>区内高程范围在0-860米之间，呈现自西南向东北递增的趋势。滑坡点在高程梯度上均有分布，但在148-450米的中高丘陵区间相对集中，暗示该高程段可能因地形转折与岩土体条件而具有特殊的孕灾环境。
+                                </div>
+                                <div class="factor-image-inline">
+                                    <img src="./图/龙岗高程.png" alt="龙岗高程" loading="lazy">
+                                    <p>图1 龙岗高程</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="factor-content-with-image">
+                                <div class="factor-text">
+                                    <strong>坡度：</strong>坡度范围从近水平（0°）至极陡（85.66°）。滑坡点主要分布在坡度6.3°至45.2°的范围内，尤其集中在11.8°至36.0°的陡坡区域。这符合"坡度越大，重力势能转化越充分，滑坡失稳风险越高"的基本力学规律。
+                                </div>
+                                <div class="factor-image-inline">
+                                    <img src="./图/坡度.png" alt="坡度" loading="lazy">
+                                    <p>图2 龙岗坡度</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="factor-content-with-image">
+                                <div class="factor-text">
+                                    <strong>地形起伏度：</strong>将地表起伏程度量化为10个等级（1-10）。结果显示，滑坡点显著集中于起伏度等级较高的区域（等级6-10）。高起伏度区域通常对应着沟谷深切、坡体临空面良好的地貌，为滑坡的启动和运移提供了有利的地形势能条件。
+                                </div>
+                                <div class="factor-image-inline">
+                                    <img src="./图/龙岗地形起伏等级.png" alt="地形起伏度" loading="lazy">
+                                    <p>图3 龙岗地形起伏等级</p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="factor-card">
+                    <div class="factor-icon">⛰️</div>
+                    <h3>地质与构造因子</h3>
+                    <ul>
+                        <li>
+                            <div class="factor-content-with-image">
+                                <div class="factor-text">
+                                    <strong>断裂带距离：</strong>通过构建断裂带的多环缓冲区（200, 400, 600, 1000, 1500, 2000米）进行分析。滑坡点显示出在距离断裂带较近的缓冲区（特别是400米范围内）分布更为集中的趋势。断裂带及其影响区通常岩体破碎、节理裂隙发育，不仅是构造薄弱带，也常常是地下水活跃的通道，显著降低了斜坡体的整体稳定性。
+                                </div>
+                                <div class="factor-image-inline">
+                                    <img src="./图/断裂.png" alt="断裂构造" loading="lazy">
+                                    <p>图4 龙岗断裂构造</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="factor-content-with-image">
+                                <div class="factor-text">
+                                    <strong>岩组类型：</strong>区内出露岩性多样，主要包括侏罗纪、白垩纪的花岗岩类（如二长花岗岩、黑云母花岗岩）以及部分沉积岩组（如丹霞组、桥源组）。滑坡点在不同岩组中均有出现，但在某些特定岩组分布相对密集。这提示岩性的差异，包括风化特性、强度以及结构面发育程度等都可能对斜坡稳定性具有基础性控制作用。
+                                </div>
+                                <div class="factor-image-inline">
+                                    <img src="./图/岩组.png" alt="岩组类型" loading="lazy">
+                                    <p>图5 龙岗岩组</p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="factor-card">
+                    <div class="factor-icon">💧</div>
+                    <h3>水文与植被因子</h3>
+                    <ul>
+                        <li>
+                            <div class="factor-content-with-image">
+                                <div class="factor-text">
+                                    <strong>水系距离：</strong>对包括龙岗河、坪山河、淡水河等的水系及水库进行距离重分类分析。滑坡点在水系周边呈现一定的聚集性。水体的浸润作用会软化岩土体，抬高地下水位，产生动水压力，是诱发滑坡的重要外动力因素。
+                                </div>
+                                <div class="factor-image-inline">
+                                    <img src="./图/水系.png" alt="水系分布" loading="lazy">
+                                    <p>图6 龙岗水系</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="factor-content-with-image">
+                                <div class="factor-text">
+                                    <strong>植被覆盖度：</strong>使用地表植被覆盖值表征，值越高通常代表植被越茂密。滑坡点在中等至较低植被覆盖区间（约3792-6428）出现频率较高。植被通过根系加筋和蒸腾作用有利于边坡固持，低覆盖区则可能反映了人类扰动强烈或土壤贫瘠，导致水土保持能力下降，抗滑能力减弱。
+                                </div>
+                                <div class="factor-image-inline">
+                                    <img src="./图/植被覆盖.png" alt="植被覆盖" loading="lazy">
+                                    <p>图7 龙岗地表植被覆盖</p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="factor-card">
+                    <div class="factor-icon">🚧</div>
+                    <h3>人类活动因子</h3>
+                    <ul>
+                        <li>
+                            <div class="factor-content-with-image">
+                                <div class="factor-text">
+                                    <strong>道路网络：</strong>将路网按等级重分类并分析其影响。滑坡点密集分布在路网密度高或距离道路较近的区域。道路工程建设中的边坡开挖、加载填方等改变了原始地形和应力场，破坏了斜坡的自然平衡，是引发工程滑坡的主要人为诱因。
+                                </div>
+                                <div class="factor-image-inline">
+                                    <img src="./图/龙岗路网.png" alt="道路网络" loading="lazy">
+                                    <p>图8 龙岗路网</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="factor-content-with-image">
+                                <div class="factor-text">
+                                    <strong>地铁站点距离：</strong>通过核密度分析模拟地铁站点的空间聚集程度（值1-10，越高越密集）。滑坡点在高密度公共交通服务区（核密度等级6-10）外围及邻近区域有显著分布。
+                                </div>
+                                <div class="factor-image-inline">
+                                    <img src="./图/地铁核密度分析.png" alt="地铁核密度" loading="lazy">
+                                    <p>图9 龙岗地铁站核密度分析</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="factor-content-with-image">
+                                <div class="factor-text">
+                                    <strong>公交站点距离：</strong>通过核密度分析模拟公交站点的空间聚集程度（值1-10，越高越密集）。这些区域城市化程度高，工程建设活动频繁，且人口资产密集，加剧了孕灾环境和承灾体的暴露度。
+                                </div>
+                                <div class="factor-image-inline">
+                                    <img src="./图/龙岗公交.png" alt="公交站点" loading="lazy">
+                                    <p>图10 龙岗公交站核密度分析</p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="factor-card">
+                    <div class="factor-icon">🌧️</div>
+                    <h3>气象因子</h3>
+                    <ul>
+                        <li>
+                            <div class="factor-content-with-image">
+                                <div class="factor-text">
+                                    <strong>年均降雨量：</strong>区内年均降雨量在1990-2167毫米之间，空间分布存在差异。滑坡点的分布与降雨量梯度未呈现简单的线性关系，但在多个降雨量级区间均有分布。这提示降雨作为触发因素，其作用可能与下垫面条件（如前述地形、岩性、植被）相结合，在特定阈值上引发失稳。连续的强降雨是滑坡最普遍、最活跃的动态诱发因子。
+                                </div>
+                                <div class="factor-image-inline">
+                                    <img src="./图/降雨量.png" alt="降雨量" loading="lazy">
+                                    <p>图11 龙岗降雨量</p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="factor-card">
+                    <div class="factor-icon">📊</div>
+                    <h3>AHP权重分析结果</h3>
+                    <ul>
+                        <li><strong>公交距离：</strong>17.5%（最高）</li>
+                        <li><strong>地铁距离：</strong>16.0%</li>
+                        <li><strong>EVI指数：</strong>13.3%</li>
+                        <li><strong>道路距离：</strong>8.8%</li>
+                        <li><strong>水系距离：</strong>8.8%</li>
+                        <li><strong>高程：</strong>8.8%</li>
+                        <li><strong>年均降雨量：</strong>8.8%</li>
+                        <li><strong>坡度：</strong>6.1%</li>
+                        <li><strong>地形起伏度：</strong>5.9%</li>
+                        <li><strong>坡向：</strong>5.9%（最低）</li>
+                    </ul>
+                    <p class="weight-note">
+                        <strong>分析结论：</strong>道路距离、公交以及地铁站点设置距离等是影响龙岗区滑坡敏感性的最主要因子。这凸显了人类工程活动（尤其是交通建设）与地形地貌条件在龙岗区滑坡发育中的主导作用。年均降雨量作为关键触发因素，权重居前，符合该区域降雨充沛的气候背景。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 层次分析法分析 -->
+    <section class="ahp-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">层次分析法（AHP）分析</h2>
+                <div class="title-underline"></div>
+                <p class="section-description">基于专家判断的因子权重计算与一致性检验</p>
+            </div>
+            
+            <div class="ahp-content">
+                <div class="ahp-card">
+                    <h3>评价因子体系构建</h3>
+                    <p>在前期空间分析基础上，结合龙岗区滑坡发育特征与数据可获性，选取以下10个关键致灾因子构建评价体系：</p>
+                    <ul class="factor-list">
+                        <li><strong>道路距离：</strong>反映人类工程活动对边坡稳定性的直接扰动。</li>
+                        <li><strong>植被指数（EVI）：</strong>表征地表植被覆盖与水土保持能力。</li>
+                        <li><strong>地铁站点距离：</strong>反映城市轨道交通建设与运营对地下及地表稳定性的影响。</li>
+                        <li><strong>公交站点距离：</strong>指示区域人类活动强度与地面荷载分布。</li>
+                        <li><strong>高程：</strong>控制地形势能与地表过程的基础地形因子。</li>
+                        <li><strong>地形起伏度：</strong>反映地表切割程度与斜坡临空条件。</li>
+                        <li><strong>年均降雨量：</strong>作为主要的滑坡触发水文气象因子。</li>
+                        <li><strong>坡度：</strong>直接关联坡体应力分布与失稳潜力。</li>
+                        <li><strong>坡向：</strong>影响日照、降雨入渗与植被分布，间接作用于斜坡稳定性。</li>
+                        <li><strong>水系距离：</strong>反映地表水与地下水对坡脚的侵蚀与浸润作用。</li>
+                    </ul>
+                </div>
+                
+                <div class="ahp-card">
+                    <h3>判断矩阵标度表</h3>
+                    <div class="table-container">
+                        <table class="ahp-table">
+                            <thead>
+                                <tr>
+                                    <th>标度值</th>
+                                    <th>含义</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>两个因素相比，具有同等重要性</td></tr>
+                                <tr><td>3</td><td>两个因素相比，前者比后者稍微重要</td></tr>
+                                <tr><td>5</td><td>两个因素相比，前者比后者明显重要</td></tr>
+                                <tr><td>7</td><td>两个因素相比，前者比后者强烈重要</td></tr>
+                                <tr><td>9</td><td>两个因素相比，前者比后者极端重要</td></tr>
+                                <tr><td>2,4,6,8</td><td>上述相邻标度的中间值（表示重要性程度介于两者之间）</td></tr>
+                                <tr><td>倒数</td><td>若因素i与j的标度为aij，则因素j与i的标度为aji=1/aij（互反性）</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="ahp-card">
+                    <h3>权重计算结果</h3>
+                    <div class="table-container">
+                        <table class="ahp-table">
+                            <thead>
+                                <tr>
+                                    <th>指标</th>
+                                    <th>归一化权重</th>
+                                    <th>权重百分比</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>公交距离</td><td>0.175390</td><td>17.5%</td></tr>
+                                <tr><td>地铁距离</td><td>0.160033</td><td>16.0%</td></tr>
+                                <tr><td>EVI指数</td><td>0.133236</td><td>13.3%</td></tr>
+                                <tr><td>道路距离</td><td>0.087903</td><td>8.8%</td></tr>
+                                <tr><td>水系距离</td><td>0.087903</td><td>8.8%</td></tr>
+                                <tr><td>高程</td><td>0.087903</td><td>8.8%</td></tr>
+                                <tr><td>年均降雨量</td><td>0.087903</td><td>8.8%</td></tr>
+                                <tr><td>坡度</td><td>0.061301</td><td>6.1%</td></tr>
+                                <tr><td>地形起伏度</td><td>0.059213</td><td>5.9%</td></tr>
+                                <tr><td>坡向</td><td>0.059213</td><td>5.9%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="ahp-note">
+                        <strong>分析结论：</strong>道路距离、公交以及地铁站点设置距离等是影响龙岗区滑坡敏感性的最主要因子。这凸显了人类工程活动（尤其是交通建设）与地形地貌条件在龙岗区滑坡发育中的主导作用。年均降雨量作为关键触发因素，权重居前，符合该区域降雨充沛的气候背景。植被指数、坡向、水系距离等因子权重相对较低，说明在龙岗区特定环境下，其影响程度次于直接的地形改造与工程扰动，但仍为不可忽略的辅助性致灾条件。
+                    </p>
+                </div>
+                
+                <div class="ahp-card">
+                    <h3>敏感性分级与制图</h3>
+                    <p>在GIS平台中，将各因子的重分类图层（已赋予对应等级的信息量值）与其权重相乘，得到加权信息量图层。随后，使用栅格计算器工具对所有加权图层进行叠加求和，生成龙岗区滑坡敏感性分布图。</p>
+                    <p><strong>分级方法：</strong>采用自然间断点法（Jenks）对连续的敏感性指数进行分级。该方法能最大化组间差异并最小化组内差异，使分类结果能客观反映数据本身的自然分布结构。将全区滑坡敏感性划分为五个等级：极低敏感区、低敏感区、中敏感区、高敏感区、极高敏感区。</p>
+                    <div class="sensitivity-image">
+                        <img src="./图/敏感性分析图.png" alt="敏感性分析图" loading="lazy">
+                        <p>龙岗区滑坡敏感性分析图</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数据分析模块 -->
+    <section class="analysis-section" id="analysis">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">数据分析</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="analysis-grid">
+                <div class="analysis-card">
+                    <h3>因子权重分布</h3>
+                    <div class="chart-container">
+                        <canvas id="weightChart"></canvas>
+                    </div>
+                </div>
+                <div class="analysis-card">
+                    <h3>风险等级统计</h3>
+                    <div class="chart-container">
+                        <canvas id="riskChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 网络分析模块 -->
+    <section class="network-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">应急网络分析</h2>
+                <div class="title-underline"></div>
+                <p class="section-description">基于交通网络的应急响应能力时空可达性分析</p>
+            </div>
+            <div class="network-content">
+                <div class="network-card">
+                    <h3>成果一：应急响应能力时空可达性图谱</h3>
+                    <p>根据龙岗区路网，建立网络分析模块用于解决基于交通网络（道路）的资源分配、路径规划与可达性分析等空间优化问题。基于龙岗区真实道路数据，构建包含通行规则（单行、限速等）的网络模型。根据风险区分析结果，建立8个应急救援指挥中心。</p>
+                    <p>对8个指挥中心分别进行30、60、90、120分钟服务区分析，生成32个可达性多边形。清晰揭示了在暴雨、交通拥堵等不同情景下，各中心的实际有效救援范围。</p>
+                    <div class="network-image">
+                        <img src="./图/网络分析区域可达性.png" alt="区域可达性分析" loading="lazy">
+                    </div>
+                </div>
+                <div class="network-card">
+                    <h3>成果二：居民点疏散与救援OD成本矩阵</h3>
+                    <p>将历史及预测的地质灾害隐患点以及居民聚集区设置为"需求点"。计算所有指挥中心到预设居民聚集点的通行成本（时间），形成矩阵表格。灾情发生时，可根据矩阵快速锁定距离最近、可用的指挥中心，并获取理论最优路径，为人员疏散和救援力量投送提供关键决策支持。</p>
+                    <div class="network-image">
+                        <img src="./图/网络分析龙岗路网.png" alt="龙岗路网" loading="lazy">
+                    </div>
+                </div>
+                <div class="network-card">
+                    <h3>成果三：高风险点优先巡查路径规划</h3>
+                    <p>重点巡查高风险点位，从最近指挥中心巡查，重点巡查高风险区域。采用VRP（车辆路径问题）求解：输入点序、车辆容量等约束，系统自动计算总耗时最短或总路径最优的巡查回路。在重点巡查点位处进行重点巡查，停留30分钟，确保及时发现和处理隐患。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 应急指引模块 -->
+    <section class="emergency-section" id="emergency">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">应急指引</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="emergency-content">
+                <div class="emergency-card">
+                    <div class="emergency-icon">⚠️</div>
+                    <h3>预警信号</h3>
+                    <p>关注气象部门发布的暴雨预警，特别是连续强降雨期间，高风险区域需加强监测。</p>
+                </div>
+                <div class="emergency-card">
+                    <div class="emergency-icon">🚨</div>
+                    <h3>应急响应</h3>
+                    <p>8个应急救援指挥中心覆盖全区，可根据OD成本矩阵快速锁定最近指挥中心，获取最优路径。</p>
+                </div>
+                <div class="emergency-card">
+                    <div class="emergency-icon">📋</div>
+                    <h3>巡查路径</h3>
+                    <p>系统自动计算总耗时最短的巡查回路，重点巡查高风险点位，确保及时发现问题。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 结论 -->
+    <section class="conclusion-section">
+        <div class="container">
+            <div class="conclusion-card">
+                <h2>综合分析结论</h2>
+                <p>
+                    龙岗区的滑坡分布是地形地貌、地质构造、水文条件、植被覆盖及强烈人类活动共同作用的结果。
+                    滑坡点在中高丘陵陡坡区、断裂构造影响带、水系邻近区域、道路工程沿线以及城市化快速发展区表现出明显的空间集聚性。
+                </p>
+                <p>
+                    各致灾因子通过复杂的耦合机制影响斜坡稳定性。位于断裂带附近、坡度较陡、且受道路开挖扰动的高程过渡地带，
+                    在持续强降雨条件下，发生滑坡的风险将显著增高。
+                </p>
+                <p class="conclusion-highlight">
+                    本研究为龙岗区的国土空间用途管制、重大工程选址、地质灾害风险防控区划提供科学的数据支撑与决策依据。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>龙岗区地质灾害感知平台</p>
+            <p class="footer-subtitle">基于ArcGIS的滑坡地质灾害易发敏感性分析</p>
+            <p class="footer-authors">郝思敏 魏永琦 郝鑫 | 人文社科学部 资源与环境</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
